@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<script>document.documentElement.classList.add('js');</script>
+
+<!-- ============ Primary SEO ============ -->
+<title>AI Video Prompt Builder &amp; AI Image Prompt Generator — Free Structured Prompt Structurer</title>
+<meta name="description" content="Free structured AI video prompt builder and AI image prompt generator with camera angles. Turn rough ideas into clean, consistent prompts with subject, action, environment, camera, lighting, style and aspect ratio — no sign-up, no API key.">
+<meta name="keywords" content="structured ai video prompt builder, ai image prompt generator with camera angles, consistent character prompt template, free browser ai prompt formatter, aspect ratio and lighting prompt builder, text to video structured prompt tool, ai prompt structurer, text to image prompt builder">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://huain12.github.io/ai-prompt-structurer/">
+<meta name="theme-color" content="#070b14">
+
+<!-- ============ Open Graph ============ -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Prompt Structurer">
+<meta property="og:title" content="AI Video Prompt Builder &amp; AI Image Prompt Generator — Free">
+<meta property="og:description" content="Turn rough ideas into clean, structured prompts for AI video and image generators. Subject, action, camera, lighting, style and aspect ratio — free in your browser, no API key.">
+<meta property="og:url" content="https://huain12.github.io/ai-prompt-structurer/">
+<meta property="og:image" content="https://huain12.github.io/ai-prompt-structurer/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Prompt Structurer — structured prompts for AI video and image generators">
+
+<!-- ============ Twitter Card ============ -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Video Prompt Builder &amp; AI Image Prompt Generator — Free">
+<meta name="twitter:description" content="A free browser AI prompt formatter: structure subject, action, environment, camera, lighting, style and aspect ratio into one clean prompt.">
+<meta name="twitter:image" content="https://huain12.github.io/ai-prompt-structurer/og-image.png">
+<meta name="twitter:image:alt" content="AI Prompt Structurer — structured prompts for AI video and image generators">
+
+<!-- ============ Structured data: WebApplication ============ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AI Video & Image Prompt Structurer",
+  "url": "https://huain12.github.io/ai-prompt-structurer/",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "Any (web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "description": "A free structured AI video prompt builder and AI image prompt generator with camera angles. Build consistent prompts with subject, action, environment, camera, lighting, visual style, aspect ratio and negative terms — entirely in your browser, no API key required.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "AI video clip prompt mode with motion and camera movement",
+    "AI still image prompt mode with composition and lens framing",
+    "Consistent character prompt template chips",
+    "Aspect ratio and lighting prompt builder with live ratio preview",
+    "Live structured prompt preview with section highlighting",
+    "Word, character and estimated token counts",
+    "Saved prompts history stored in your browser"
+  ]
+}
+</script>
+
+<!-- ============ Structured data: FAQPage (mirrors the visible FAQ) ============ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is a structured AI prompt, and why does it work better?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A structured prompt breaks your idea into labelled sections — subject, action, environment, camera, lighting, style, aspect ratio and negative terms — instead of one loose sentence. AI video and image models follow labelled sections more reliably, so the character, wardrobe and setting stay consistent from clip to clip and you change one section at a time instead of rewriting everything." } },
+    { "@type": "Question", "name": "How do I keep the same character consistent across AI video clips?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Use a consistent character prompt template: write one locked character anchor describing the face, hair, wardrobe and proportions, then reuse that exact subject text in every clip while only changing the action and environment sections. The quick chips in this tool — Locked Character Anchor, Same Wardrobe, Same Face and Same Location — add those consistency phrases for you." } },
+    { "@type": "Question", "name": "Which aspect ratio should I choose for short-form vs widescreen video?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Use 9:16 vertical for Shorts, Reels and TikTok, 16:9 widescreen for YouTube and most landscape players, 1:1 square for feed posts that must work everywhere, 4:5 portrait for taller feed images, and 21:9 for a cinematic ultrawide look. Choosing the ratio inside the prompt helps the model compose the shot for that frame instead of cropping afterwards." } },
+    { "@type": "Question", "name": "Is this AI prompt builder really free? Do I need an API key?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes — it is a free browser AI prompt formatter that runs 100% on your device. There is no sign-up, no API key and no server: you structure the prompt here, copy it, and paste it into your favourite text-to-video or text-to-image generator." } },
+    { "@type": "Question", "name": "What should I put in the negative / exclude terms field?",
+      "acceptedAnswer": { "@type": "Answer", "text": "List the things you do not want: blurry, distorted hands, extra fingers, warped text, watermark, logo, duplicate characters, flickering, morphing faces. Short, specific negative terms work better than long lists, and they matter most for hands, faces and on-screen text." } },
+    { "@type": "Question", "name": "Where are my saved prompts stored?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Saved prompts are stored in your own browser using localStorage on this device only. Nothing is uploaded anywhere. You can reload any saved prompt back into the form, delete individual entries, or clear the whole history at any time — clearing your browser site data also removes them." } }
+  ]
+}
+</script>
+
+<style>
+/* ================================================================
+   AI Prompt Structurer — dark glassmorphic bento UI
+   System font stack only; no external requests.
+   ================================================================ */
+:root{
+  --bg:#070b14;
+  --panel:rgba(255,255,255,.045);
+  --border:rgba(255,255,255,.10);
+  --border-strong:rgba(255,255,255,.18);
+  --text:#e9eef8;
+  --muted:#9aa7bd;
+  --faint:#7c89a3;
+  --violet:#8b5cf6;
+  --cyan:#22d3ee;
+  --green:#34d399;
+  --red:#fb7185;
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow:0 18px 50px rgba(0,0,0,.45);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.55;
+  min-height:100vh;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+/* Ambient gradient-mesh backdrop */
+.bg-mesh{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+  radial-gradient(1100px 600px at 85% -10%,rgba(139,92,246,.20),transparent 60%),
+  radial-gradient(900px 550px at -10% 25%,rgba(34,211,238,.14),transparent 60%),
+  radial-gradient(800px 600px at 55% 115%,rgba(244,114,182,.10),transparent 60%),
+  var(--bg);}
+.bg-mesh::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%);}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 72px}
+
+/* Entrance animation (IntersectionObserver adds .in) */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.07s}.js .reveal.d2{transition-delay:.14s}
+.js .reveal.d3{transition-delay:.21s}
+
+/* Hero */
+header.hero{text-align:center;padding:52px 8px 30px}
+.hero .badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--border);
+  border-radius:999px;background:var(--panel);font-size:.82rem;color:var(--muted);backdrop-filter:blur(8px)}
+.hero .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.hero h1{font-size:clamp(2rem,5.2vw,3.4rem);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin:20px auto 14px;max-width:880px}
+.hero h1 .grad{background:linear-gradient(92deg,var(--violet),var(--cyan) 60%,var(--green));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{color:var(--muted);font-size:clamp(1rem,2.2vw,1.13rem);max-width:720px;margin:0 auto}
+.hero p.sub strong{color:var(--text);font-weight:600}
+
+/* Mode switcher */
+.mode-switch{display:flex;gap:6px;max-width:560px;margin:30px auto 0;padding:6px;
+  background:var(--panel);border:1px solid var(--border);border-radius:999px;backdrop-filter:blur(10px)}
+.mode-btn{flex:1;min-height:48px;border:0;border-radius:999px;background:transparent;color:var(--muted);
+  font:inherit;font-weight:700;font-size:.98rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;
+  transition:color .25s,background .25s,box-shadow .25s;padding:10px 12px}
+.mode-btn svg{width:19px;height:19px;flex:none}
+.mode-btn:hover{color:var(--text)}
+.mode-btn[aria-pressed="true"]{color:#fff;background:linear-gradient(92deg,var(--violet),#6366f1 55%,#0891b2);
+  box-shadow:0 8px 26px rgba(99,102,241,.45)}
+.mode-btn:focus-visible,.btn:focus-visible,.chip:focus-visible,.pill:focus-visible,
+.faq-q:focus-visible,.hist-load:focus-visible,.hist-del:focus-visible,.clear-all:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.mode-hint{text-align:center;color:var(--faint);font-size:.9rem;margin-top:12px;min-height:1.4em}
+
+/* Bento layout */
+.bento{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;margin-top:26px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+  padding:24px;backdrop-filter:blur(12px);box-shadow:var(--shadow)}
+.card h2{font-size:1.06rem;font-weight:750;letter-spacing:.01em;margin-bottom:4px}
+.card .card-sub{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+
+/* Form fields */
+.field{margin-bottom:20px}
+.field:last-child{margin-bottom:0}
+.flabel{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-weight:700;font-size:.94rem;margin-bottom:3px}
+.flabel .tag{font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.08em;
+  padding:2px 7px;border-radius:6px;border:1px solid var(--border);color:var(--muted)}
+.hint{color:var(--faint);font-size:.85rem;margin-bottom:9px}
+textarea,input[type="text"],select{
+  width:100%;background:rgba(0,0,0,.32);border:1px solid var(--border);border-radius:var(--radius-sm);
+  color:var(--text);font:inherit;font-size:.97rem;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+textarea{resize:vertical;min-height:74px;line-height:1.5}
+textarea::placeholder,input::placeholder{color:var(--faint)}
+textarea:focus,input[type="text"]:focus,select:focus{outline:none;border-color:var(--violet);
+  box-shadow:0 0 0 3px rgba(139,92,246,.28)}
+select{appearance:none;-webkit-appearance:none;min-height:48px;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%239aa7bd' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+select option{background:#0d1322;color:var(--text)}
+
+/* Quick-insert chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{min-height:38px;padding:8px 13px;border-radius:999px;border:1px solid var(--border);
+  background:rgba(255,255,255,.04);color:var(--muted);font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;
+  transition:color .2s,border-color .2s,background .2s,transform .15s}
+.chip:hover{color:var(--text);border-color:var(--violet);background:rgba(139,92,246,.14)}
+.chip:active{transform:scale(.96)}
+.chip::before{content:"+ ";color:var(--cyan);font-weight:800}
+
+/* Style + aspect pills */
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{min-height:42px;padding:9px 15px;border-radius:999px;border:1px solid var(--border);
+  background:rgba(255,255,255,.04);color:var(--muted);font:inherit;font-size:.9rem;font-weight:650;cursor:pointer;
+  transition:color .2s,border-color .2s,background .2s,box-shadow .2s}
+.pill:hover{color:var(--text);border-color:var(--border-strong)}
+.pill[aria-pressed="true"]{color:#fff;border-color:transparent;
+  background:linear-gradient(92deg,var(--violet),#0891b2);box-shadow:0 6px 20px rgba(99,102,241,.4)}
+.aspect-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.aspect-row .pills{flex:1;min-width:min(100%,300px)}
+.ratio-box{flex:none;display:flex;flex-direction:column;align-items:center;gap:7px}
+.ratio-frame{width:118px;height:82px;border:1px dashed var(--border-strong);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.25)}
+.ratio-inner{border-radius:5px;background:linear-gradient(135deg,rgba(139,92,246,.85),rgba(34,211,238,.85));
+  transition:width .35s cubic-bezier(.22,.8,.3,1),height .35s cubic-bezier(.22,.8,.3,1);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--mono);
+  font-size:.72rem;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.ratio-cap{color:var(--faint);font-size:.78rem;text-align:center;max-width:140px}
+
+/* Preview column */
+.preview-col{position:sticky;top:20px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.preview-head h2{margin:0}
+.live-dot{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:.82rem;font-weight:650}
+.live-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 10px var(--green);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.preview{background:rgba(0,0,0,.38);border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:18px;font-family:var(--mono);font-size:.92rem;line-height:1.65;min-height:220px;
+  word-break:break-word;overflow-wrap:anywhere}
+.preview .empty{color:var(--faint);font-family:var(--font)}
+.sect{margin-bottom:12px}
+.sect:last-child{margin-bottom:0}
+.sect .slabel{font-weight:800;letter-spacing:.06em;font-size:.8rem}
+.s-subject .slabel{color:#c4b5fd}.s-action .slabel{color:#67e8f9}
+.s-environment .slabel{color:#6ee7b7}.s-camera .slabel{color:#fcd34d}
+.s-lighting .slabel{color:#f9a8d4}.s-style .slabel{color:#93c5fd}
+.s-aspect .slabel{color:#fda4af}.s-negative .slabel{color:#fca5a5}
+
+/* Count badges */
+.counts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.count{padding:7px 13px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.04);
+  font-size:.85rem;color:var(--muted)}
+.count b{color:var(--text);font-variant-numeric:tabular-nums}
+
+/* Buttons */
+.actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:18px}
+.btn{min-height:50px;border-radius:var(--radius-sm);border:1px solid var(--border);cursor:pointer;
+  font:inherit;font-weight:700;font-size:.95rem;color:var(--text);background:rgba(255,255,255,.05);
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 16px;
+  transition:transform .15s,box-shadow .25s,border-color .2s,background .2s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:hover{border-color:var(--border-strong);transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-primary{grid-column:1/-1;color:#fff;border:0;position:relative;overflow:hidden;
+  background:linear-gradient(92deg,var(--violet),#6366f1 55%,#0891b2);
+  box-shadow:0 10px 30px rgba(99,102,241,.45)}
+.btn-primary:hover{box-shadow:0 14px 38px rgba(99,102,241,.6)}
+.btn-primary::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);
+  transform:translateX(-120%);animation:shimmer 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes shimmer{0%,55%{transform:translateX(-120%)}90%,100%{transform:translateX(120%)}}
+.btn-wide{grid-column:1/-1}
+.btn-danger:hover{border-color:var(--red);color:#fecdd3}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,80px);z-index:60;background:linear-gradient(92deg,#059669,#0891b2);color:#fff;font-weight:750;
+  padding:14px 24px;border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.5);
+  opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.22,.8,.3,1),opacity .3s;
+  display:flex;align-items:center;gap:9px;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast svg{width:19px;height:19px;flex:none}
+
+/* History */
+.hist-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.clear-all{min-height:38px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);
+  background:transparent;color:var(--muted);font:inherit;font-size:.85rem;font-weight:650;cursor:pointer;
+  transition:color .2s,border-color .2s}
+.clear-all:hover{color:#fecdd3;border-color:var(--red)}
+.hist-list{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding-right:2px}
+.hist-item{display:flex;gap:10px;align-items:stretch}
+.hist-load{flex:1;min-width:0;text-align:left;background:rgba(255,255,255,.04);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:12px 14px;color:var(--text);font:inherit;cursor:pointer;
+  transition:border-color .2s,background .2s}
+.hist-load:hover{border-color:var(--violet);background:rgba(139,92,246,.10)}
+.hist-title{display:block;font-weight:700;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px;color:var(--faint);font-size:.78rem;align-items:center}
+.mode-tag{padding:1px 8px;border-radius:999px;border:1px solid var(--border);font-weight:700;letter-spacing:.03em}
+.mode-tag.video{color:#c4b5fd}.mode-tag.image{color:#67e8f9}
+.hist-preview{color:var(--muted);font-size:.83rem;margin-top:6px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hist-del{flex:none;width:44px;border-radius:var(--radius-sm);border:1px solid var(--border);
+  background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer;font-size:1.05rem;
+  transition:color .2s,border-color .2s}
+.hist-del:hover{color:#fecdd3;border-color:var(--red)}
+.hist-empty{color:var(--faint);font-size:.92rem;margin-top:12px}
+
+/* Guide + FAQ */
+.section{margin-top:56px}
+.section > h2{font-size:clamp(1.5rem,3.4vw,2.05rem);font-weight:800;letter-spacing:-.015em;margin-bottom:10px}
+.section > .lede{color:var(--muted);max-width:760px;margin-bottom:26px}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.guide-grid .card h3{font-size:1.05rem;font-weight:750;margin-bottom:9px}
+.guide-grid .card p{color:var(--muted);font-size:.95rem}
+.guide-grid .card p + p{margin-top:10px}
+.guide-grid .card strong{color:var(--text)}
+.guide-grid .card code{font-family:var(--mono);font-size:.85em;color:#c4b5fd;
+  background:rgba(139,92,246,.14);padding:1px 6px;border-radius:6px}
+.steps{list-style:none;counter-reset:step;display:flex;flex-direction:column;gap:12px;color:var(--muted);font-size:.95rem}
+.steps li{counter-increment:step;padding-left:42px;position:relative}
+.steps li::before{content:counter(step);position:absolute;left:0;top:-2px;width:28px;height:28px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:#fff;
+  background:linear-gradient(135deg,var(--violet),#0891b2)}
+.steps strong{color:var(--text)}
+
+.faq-list{display:flex;flex-direction:column;gap:12px;max-width:860px}
+.faq-item{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+  backdrop-filter:blur(12px);overflow:hidden;transition:border-color .25s}
+.faq-item.open{border-color:rgba(139,92,246,.55)}
+.faq-q{width:100%;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:transparent;border:0;color:var(--text);font:inherit;font-weight:700;font-size:1rem;
+  text-align:left;padding:17px 20px;cursor:pointer}
+.faq-q .chev{flex:none;width:22px;height:22px;color:var(--muted);transition:transform .35s cubic-bezier(.22,.8,.3,1)}
+.faq-item.open .chev{transform:rotate(180deg);color:var(--cyan)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.22,.8,.3,1)}
+.faq-a p{padding:0 20px 19px;color:var(--muted);font-size:.96rem}
+
+footer{margin-top:64px;padding-top:26px;border-top:1px solid var(--border);
+  color:var(--faint);font-size:.88rem;text-align:center}
+footer strong{color:var(--muted)}
+
+/* Responsive */
+@media (max-width:980px){
+  .bento{grid-template-columns:minmax(0,1fr)}
+  .preview-col{position:static}
+  .guide-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .wrap{padding:0 14px 56px}
+  header.hero{padding:38px 2px 24px}
+  .card{padding:19px 16px}
+  .mode-btn{font-size:.92rem;gap:7px}
+  .preview{font-size:.87rem;padding:15px}
+  .aspect-row{gap:14px}
+}
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;
+    transition-duration:.001s !important}
+  .js .reveal{opacity:1;transform:none}
+  .btn-primary::after{display:none}
+}
+</style>
+</head>
+<body>
+<div class="bg-mesh" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <!-- ================= Hero ================= -->
+  <header class="hero reveal">
+    <span class="badge"><span class="dot" aria-hidden="true"></span> Free forever · No sign-up · No API key</span>
+    <h1>AI Video Prompt Builder &amp;<br><span class="grad">AI Image Prompt Generator</span></h1>
+    <p class="sub">A <strong>structured AI video prompt builder</strong> and <strong>AI image prompt generator with camera angles</strong> in one place. Turn a rough idea into a clean, labelled prompt — subject, action, environment, camera, lighting, style and aspect ratio — then paste it into any text-to-video or text-to-image model.</p>
+
+    <div class="mode-switch" role="group" aria-label="Prompt mode">
+      <button type="button" class="mode-btn" id="modeVideo" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg>
+        AI Video Clip
+      </button>
+      <button type="button" class="mode-btn" id="modeImage" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+        AI Still Image
+      </button>
+    </div>
+    <p class="mode-hint" id="modeHint">Video mode: describe motion, camera movement and pacing across the clip.</p>
+  </header>
+
+  <!-- ================= Tool ================= -->
+  <main class="bento" id="tool">
+
+    <!-- ----- Input column ----- -->
+    <section class="card reveal d1" aria-labelledby="buildHeading">
+      <h2 id="buildHeading">Structure your prompt</h2>
+      <p class="card-sub">Fill in the sections that matter — the preview builds itself as you type. This consistent character prompt template keeps faces, wardrobe and locations locked across every generation.</p>
+
+      <div class="field">
+        <label class="flabel" for="fSubject">Subject &amp; Character / Object Details <span class="tag">SUBJECT</span></label>
+        <p class="hint" id="hintSubject">Who or what is on screen? Lock the anchor details — face, hair, wardrobe, proportions — and reuse them word-for-word in every clip.</p>
+        <textarea id="fSubject" rows="3" placeholder="e.g. A cheerful 3D animated fox chef with orange fur, a tall white chef hat, teal apron and round brass goggles…" aria-describedby="hintSubject"></textarea>
+        <div class="chips" id="subjectChips" aria-label="Quick consistency presets"></div>
+      </div>
+
+      <div class="field">
+        <label class="flabel" for="fAction"><span id="labelAction">Action / Motion</span> <span class="tag" id="tagAction">ACTION</span></label>
+        <p class="hint" id="hintAction">One clear action per clip reads best. Add pacing words like “slowly”, “in one smooth motion”, “then pauses”.</p>
+        <textarea id="fAction" rows="2" placeholder="e.g. walks slowly toward camera carrying a tray, then spins once and bows…" aria-describedby="hintAction"></textarea>
+        <div class="chips" id="actionChips" aria-label="Quick motion phrases"></div>
+      </div>
+
+      <div class="field">
+        <label class="flabel" for="fEnvironment">Environment / Setting <span class="tag">ENVIRONMENT</span></label>
+        <p class="hint" id="hintEnvironment">Where does it happen? Name the place, time of day and a few anchor props so the background stays recognisable.</p>
+        <textarea id="fEnvironment" rows="2" placeholder="e.g. a cosy wooden treehouse kitchen at golden hour, string lights, shelves of jam jars…" aria-describedby="hintEnvironment"></textarea>
+      </div>
+
+      <div class="field">
+        <label class="flabel" for="fCamera"><span id="labelCamera">Camera Shot, Framing &amp; Movement</span> <span class="tag">CAMERA</span></label>
+        <p class="hint" id="hintCamera">Pick a shot size and movement, or override it with your own camera direction below.</p>
+        <select id="fCamera" aria-describedby="hintCamera">
+          <option value="">Select a camera shot…</option>
+          <option>Wide Shot</option>
+          <option>Medium Shot</option>
+          <option>Close-Up</option>
+          <option>Extreme Close-Up</option>
+          <option>Aerial / Drone Shot</option>
+          <option>Low Angle Shot</option>
+          <option>Over-the-Shoulder Shot</option>
+          <option>Tracking Shot</option>
+          <option>Dolly In</option>
+          <option>Pan Left</option>
+          <option>Pan Right</option>
+          <option>Static Tripod Shot</option>
+          <option>Handheld Shot</option>
+        </select>
+        <input type="text" id="fCameraCustom" placeholder="Custom camera override (optional) — e.g. slow 360° orbit, shallow depth of field" aria-label="Custom camera override" style="margin-top:10px">
+      </div>
+
+      <div class="field">
+        <label class="flabel" for="fLighting">Lighting, Atmosphere &amp; Color Palette <span class="tag">LIGHTING</span></label>
+        <p class="hint">Light source, mood and 2–3 palette colours. This aspect ratio and lighting prompt builder keeps the look identical across a whole series.</p>
+        <textarea id="fLighting" rows="2" placeholder="e.g. warm golden-hour sunlight through the window, soft shadows, palette of amber, teal and cream…"></textarea>
+      </div>
+
+      <div class="field">
+        <span class="flabel" id="labelStyle">Visual Style <span class="tag">STYLE</span></span>
+        <p class="hint">The render language every section should obey. Tap again to clear.</p>
+        <div class="pills" id="stylePills" role="group" aria-labelledby="labelStyle"></div>
+      </div>
+
+      <div class="field">
+        <span class="flabel" id="labelAspect">Aspect Ratio <span class="tag">ASPECT</span></span>
+        <p class="hint">9:16 for Shorts, Reels and TikTok · 16:9 for widescreen · 21:9 for cinematic ultrawide.</p>
+        <div class="aspect-row">
+          <div class="pills" id="aspectPills" role="group" aria-labelledby="labelAspect"></div>
+          <div class="ratio-box" aria-hidden="true">
+            <div class="ratio-frame"><div class="ratio-inner" id="ratioInner">16:9</div></div>
+            <span class="ratio-cap" id="ratioCap">Widescreen landscape</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="flabel" for="fNegative">Negative / Exclude Terms <span class="tag">NEGATIVE</span></label>
+        <p class="hint">Optional. Short and specific beats long: hands, faces, text and watermarks are the usual culprits.</p>
+        <textarea id="fNegative" rows="2" placeholder="e.g. blurry, distorted hands, extra fingers, warped text, watermark, logo, flickering"></textarea>
+      </div>
+    </section>
+
+    <!-- ----- Preview column ----- -->
+    <div class="preview-col">
+      <section class="card reveal d2" aria-labelledby="previewHeading">
+        <div class="preview-head">
+          <h2 id="previewHeading">Structured prompt preview</h2>
+          <span class="live-dot">Live</span>
+        </div>
+        <div class="preview" id="preview" aria-live="polite" aria-label="Live structured prompt preview"></div>
+
+        <div class="counts" aria-label="Prompt length">
+          <span class="count"><b id="countWords">0</b> words</span>
+          <span class="count"><b id="countChars">0</b> characters</span>
+          <span class="count">≈ <b id="countTokens">0</b> tokens (est.)</span>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btnCopy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            Copy Prompt
+          </button>
+          <button type="button" class="btn" id="btnRandom">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+            Randomize Scene
+          </button>
+          <button type="button" class="btn" id="btnSave">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            Save Prompt
+          </button>
+          <button type="button" class="btn btn-danger btn-wide" id="btnClear">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            Clear / Reset
+          </button>
+        </div>
+      </section>
+
+      <section class="card reveal d3" aria-labelledby="historyHeading">
+        <div class="hist-head">
+          <h2 id="historyHeading" style="margin:0">Saved prompts</h2>
+          <button type="button" class="clear-all" id="btnClearHistory">Clear all history</button>
+        </div>
+        <p class="card-sub" style="margin:6px 0 0">Stored only in this browser. Click one to reload it into the form.</p>
+        <ul class="hist-list" id="historyList"></ul>
+        <p class="hist-empty" id="historyEmpty">Nothing saved yet — copy or save a prompt and it will appear here, ready to reuse.</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- ================= SEO guide ================= -->
+  <section class="section reveal" aria-labelledby="guideHeading">
+    <h2 id="guideHeading">Why structured prompts beat one long sentence</h2>
+    <p class="lede">Most AI video and image models are trained on captions that name the subject first, then the action, setting, camera and light. This text-to-video structured prompt tool mirrors that order, so the model spends its attention on the right thing in the right place.</p>
+    <div class="guide-grid">
+      <article class="card reveal">
+        <h3>Consistency comes from labelled sections</h3>
+        <p>When every clip starts with the same <code>[SUBJECT]</code> anchor — same face, same wardrobe, same proportions — the model treats it as a locked character instead of inventing a new one. Change only <code>[ACTION]</code> and <code>[ENVIRONMENT]</code> between clips and your series keeps one recognisable hero.</p>
+        <p>The consistency chips add proven anchor phrases like “locked character anchor, identical face and wardrobe in every scene” so you never have to retype them.</p>
+      </article>
+      <article class="card reveal d1">
+        <h3>Camera language the model actually understands</h3>
+        <p>Shot size and movement are separate decisions. A <strong>wide shot</strong> establishes place, a <strong>close-up</strong> sells emotion, a <strong>tracking shot</strong> or <strong>dolly in</strong> adds energy, and a <strong>static tripod</strong> frame lets the action do the work. Naming one clear camera move per clip — instead of three — is the single fastest quality upgrade for AI video.</p>
+        <p>For stills, the same field becomes composition and lens: “85mm portrait lens, shallow depth of field” tells the image model exactly how the frame should feel.</p>
+      </article>
+      <article class="card reveal">
+        <h3>Aspect ratio is a composition decision</h3>
+        <p><strong>9:16 vertical</strong> fills a phone screen for Shorts, Reels and TikTok — compose with the subject centred and headroom for captions. <strong>16:9 widescreen</strong> suits YouTube and landscape players and gives environments room to breathe. <strong>1:1 square</strong> and <strong>4:5 portrait</strong> are feed-friendly, while <strong>21:9 ultrawide</strong> reads instantly as cinema.</p>
+        <p>Stating the ratio inside the prompt makes the model compose for that frame natively, instead of generating wide and cropping your subject out later.</p>
+      </article>
+      <article class="card reveal d1">
+        <h3>How to use this free browser AI prompt formatter</h3>
+        <ol class="steps">
+          <li><strong>Pick a mode</strong> — video clip for motion and pacing, still image for composition and lens.</li>
+          <li><strong>Fill the sections</strong> that matter; tap the chips for consistency anchors and motion verbs.</li>
+          <li><strong>Watch the live preview</strong> and keep an eye on the word and token counts — most models like 60–150 words.</li>
+          <li><strong>Copy and paste</strong> into your generator. Your prompt auto-saves to the history here, so the next clip starts from a proven template.</li>
+        </ol>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section reveal" aria-labelledby="faqHeading">
+    <h2 id="faqHeading">Frequently asked questions</h2>
+    <p class="lede">Quick answers on structured prompting, character consistency and aspect ratios.</p>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">What is a structured AI prompt, and why does it work better?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a" role="region"><p>A structured prompt breaks your idea into labelled sections — subject, action, environment, camera, lighting, style, aspect ratio and negative terms — instead of one loose sentence. AI video and image models follow labelled sections more reliably, so the character, wardrobe and setting stay consistent from clip to clip and you change one section at a time instead of rewriting everything.</p></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">How do I keep the same character consistent across AI video clips?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a" role="region"><p>Use a consistent character prompt template: write one locked character anchor describing the face, hair, wardrobe and proportions, then reuse that exact subject text in every clip while only changing the action and environment sections. The quick chips in this tool — Locked Character Anchor, Same Wardrobe, Same Face and Same Location — add those consistency phrases for you.</p></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Which aspect ratio should I choose for short-form vs widescreen video?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a" role="region"><p>Use 9:16 vertical for Shorts, Reels and TikTok, 16:9 widescreen for YouTube and most landscape players, 1:1 square for feed posts that must work everywhere, 4:5 portrait for taller feed images, and 21:9 for a cinematic ultrawide look. Choosing the ratio inside the prompt helps the model compose the shot for that frame instead of cropping afterwards.</p></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Is this AI prompt builder really free? Do I need an API key?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a" role="region"><p>Yes — it is a free browser AI prompt formatter that runs 100% on your device. There is no sign-up, no API key and no server: you structure the prompt here, copy it, and paste it into your favourite text-to-video or text-to-image generator.</p></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">What should I put in the negative / exclude terms field?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a" role="region"><p>List the things you do not want: blurry, distorted hands, extra fingers, warped text, watermark, logo, duplicate characters, flickering, morphing faces. Short, specific negative terms work better than long lists, and they matter most for hands, faces and on-screen text.</p></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Where are my saved prompts stored?
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="faq-a" role="region"><p>Saved prompts are stored in your own browser using localStorage on this device only. Nothing is uploaded anywhere. You can reload any saved prompt back into the form, delete individual entries, or clear the whole history at any time — clearing your browser site data also removes them.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>AI Prompt Structurer</strong> — a free structured AI video prompt builder &amp; AI image prompt generator with camera angles.<br>
+    Runs entirely in your browser. Your prompts never leave your device.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+  <span id="toastText">Copied!</span>
+</div>
+
+<script>
+/* ================================================================
+   AI Prompt Structurer — vanilla JS, no dependencies.
+   All user text is rendered with textContent only (never innerHTML),
+   so pasted markup can never inject HTML into the preview/history.
+   ================================================================ */
+(function () {
+  'use strict';
+
+  /* ---------- Constants ---------- */
+  var STORAGE_KEY = 'ai-prompt-structurer-history-v1';
+  var MAX_HISTORY = 30;
+
+  var STYLES = [
+    '3D Stylized Animation',
+    'Cinematic Live-Action',
+    'Concept Art',
+    'Graphic / Comic',
+    'Product Studio'
+  ];
+
+  /* Aspect ratios: prompt phrase + preview-box geometry (inside 118x82 frame) */
+  var ASPECTS = [
+    { id: '16:9', phrase: '16:9 widescreen landscape',            cap: 'Widescreen landscape',        w: 104, h: 59 },
+    { id: '9:16', phrase: '9:16 vertical portrait (short-form)',  cap: 'Vertical — Shorts / Reels',   w: 41,  h: 72 },
+    { id: '1:1',  phrase: '1:1 square',                           cap: 'Square feed post',            w: 68,  h: 68 },
+    { id: '21:9', phrase: '21:9 cinematic ultrawide',             cap: 'Cinematic ultrawide',         w: 110, h: 47 },
+    { id: '4:5',  phrase: '4:5 portrait',                         cap: 'Portrait feed image',         w: 58,  h: 72 }
+  ];
+
+  /* Quick-insert chips: label = button text, text = phrase appended to the field. */
+  var SUBJECT_CHIPS = [
+    { label: 'Locked Character Anchor', text: 'locked character anchor — identical face, hair, wardrobe and proportions in every scene' },
+    { label: 'Same Wardrobe',           text: 'same wardrobe in every scene, outfit never changes' },
+    { label: 'Same Face',               text: 'same face and facial features throughout, no morphing' },
+    { label: 'Same Location',           text: 'same location and set dressing throughout' }
+  ];
+  var ACTION_CHIPS_VIDEO = [
+    'walks slowly toward camera', 'spins once with arms out', 'jumps and lands softly',
+    'pours in one smooth motion', 'builds it piece by piece', 'waves at the camera',
+    'runs toward the horizon', 'turns and smiles at camera'
+  ];
+  var ACTION_CHIPS_IMAGE = [
+    'mid-stride walking pose', 'arms raised in celebration', 'holding the product toward camera',
+    'looking over one shoulder', 'seated, relaxed posture', 'dynamic jumping pose, frozen mid-air'
+  ];
+
+  /* ---------- Sample scenes (8 video + 8 image) ---------- */
+  var SAMPLES = {
+    video: [
+      { subject: 'A cheerful 3D animated fox chef with orange fur, a tall white chef hat, teal apron and round brass goggles, locked character anchor — identical face and wardrobe in every scene',
+        action: 'walks slowly toward camera carrying a tray of cupcakes, then spins once and bows',
+        environment: 'a cosy wooden treehouse kitchen at golden hour, string lights, shelves of jam jars',
+        camera: 'Tracking Shot', cameraCustom: '', lighting: 'warm golden-hour sunlight through round windows, soft shadows, palette of amber, teal and cream',
+        style: '3D Stylized Animation', aspect: '9:16', negative: 'blurry, extra limbs, morphing face, watermark, text' },
+      { subject: 'A weathered old wooden door leaning against a brick wall, peeling turquoise paint, brass handle',
+        action: 'hands sand the surface, then pour glossy teal epoxy resin that flows and self-levels in one smooth motion',
+        environment: 'a bright DIY workshop bench, tools and wood shavings scattered around',
+        camera: 'Close-Up', cameraCustom: 'slow push-in, shallow depth of field', lighting: 'bright window daylight from the left, satisfying glossy reflections, palette of turquoise, warm wood and white',
+        style: 'Cinematic Live-Action', aspect: '9:16', negative: 'distorted hands, extra fingers, warped tools, logo, text' },
+      { subject: 'A tiny white kitten wearing an oversized yellow raincoat and red boots, same face and wardrobe throughout',
+        action: 'jumps from puddle to puddle, splashing water in slow motion, then shakes off the rain',
+        environment: 'a cobblestone village street after rain, colourful shopfronts, soft mist',
+        camera: 'Low Angle Shot', cameraCustom: '', lighting: 'soft overcast light with warm shop-window glow, palette of yellow, slate blue and brick red',
+        style: '3D Stylized Animation', aspect: '9:16', negative: 'extra legs, morphing, flickering, watermark' },
+      { subject: 'A sleek matte-black electric motorcycle with glowing cyan wheel rims',
+        action: 'accelerates through a neon-lit tunnel, light trails streaking past',
+        environment: 'a futuristic city tunnel at night, wet reflective road surface',
+        camera: 'Tracking Shot', cameraCustom: 'low side tracking, motion blur on background', lighting: 'neon cyan and magenta rim light, deep blacks, high contrast',
+        style: 'Cinematic Live-Action', aspect: '16:9', negative: 'warped wheels, duplicate rider, text, logo' },
+      { subject: 'A pair of hands building a miniature stone cottage from river pebbles and moss',
+        action: 'builds it piece by piece — walls rise, a tiny wooden roof is placed, a warm light switches on inside',
+        environment: 'a mossy forest floor diorama with miniature pine trees and a tiny stream',
+        camera: 'Aerial / Drone Shot', cameraCustom: 'slow top-down orbit', lighting: 'dappled forest sunlight, soft green and gold palette',
+        style: 'Cinematic Live-Action', aspect: '9:16', negative: 'distorted hands, extra fingers, impossible physics, text' },
+      { subject: 'A majestic white tiger with pale blue eyes and a gold chain collar, locked character anchor',
+        action: 'walks slowly toward camera through falling snow, breath visible, then stops and stares into the lens',
+        environment: 'a snowy pine forest clearing at dusk, mountains behind',
+        camera: 'Dolly In', cameraCustom: '', lighting: 'cold blue dusk light with a warm rim from the setting sun, palette of white, ice blue and gold',
+        style: 'Cinematic Live-Action', aspect: '16:9', negative: 'extra legs, morphing face, watermark, cartoonish' },
+      { subject: 'A retro robot barista with a brushed-copper body, round glass dome head and articulated arms',
+        action: 'pours latte art in one smooth motion, steam curling up, then slides the cup toward camera',
+        environment: 'a cosy retro-futuristic café counter, hanging Edison bulbs, chalkboard menu blurred behind',
+        camera: 'Over-the-Shoulder Shot', cameraCustom: '', lighting: 'warm tungsten glow, gentle steam backlight, palette of copper, cream and sage',
+        style: '3D Stylized Animation', aspect: '16:9', negative: 'warped text, extra arms, flickering, logo' },
+      { subject: 'A surfer in a coral wetsuit riding a glassy turquoise wave at sunrise, same wardrobe throughout',
+        action: 'carves along the wave face, spray flying, then launches off the lip and lands cleanly',
+        environment: 'open ocean at dawn, distant volcanic island, pink-orange sky',
+        camera: 'Aerial / Drone Shot', cameraCustom: 'drone follows parallel to the wave', lighting: 'golden sunrise backlight through the wave, palette of turquoise, coral and gold',
+        style: 'Cinematic Live-Action', aspect: '21:9', negative: 'duplicate surfer, warped board, watermark, text' }
+    ],
+    image: [
+      { subject: 'A portrait of a young woman with freckles, curly auburn hair and a cream knit sweater, locked character anchor',
+        action: 'looking over one shoulder with a soft, confident smile',
+        environment: 'a sunlit café window seat, blurred plants and books behind her',
+        camera: 'Close-Up', cameraCustom: '85mm portrait lens, shallow depth of field', lighting: 'soft window daylight, warm skin tones, palette of cream, auburn and sage',
+        style: 'Cinematic Live-Action', aspect: '4:5', negative: 'distorted hands, extra fingers, plastic skin, watermark' },
+      { subject: 'A matte ceramic pour-over coffee set in speckled sandstone glaze',
+        action: 'arranged in a hero product composition with steam rising from the cup',
+        environment: 'a minimal studio backdrop with a soft arch shadow, scattered coffee beans',
+        camera: 'Medium Shot', cameraCustom: '50mm lens, slight top-down angle', lighting: 'soft directional studio light, palette of sand, terracotta and off-white',
+        style: 'Product Studio', aspect: '1:1', negative: 'text, logo, harsh shadows, clutter' },
+      { subject: 'A brave little knight mouse in polished acorn-cap armour holding a sewing-needle sword',
+        action: 'standing heroically on a toadstool, cape billowing',
+        environment: 'an enchanted forest clearing with giant ferns and fireflies',
+        camera: 'Low Angle Shot', cameraCustom: '', lighting: 'magical golden backlight, volumetric god rays, palette of emerald, gold and russet',
+        style: 'Concept Art', aspect: '4:5', negative: 'extra limbs, blurry, watermark, text' },
+      { subject: 'A vintage red scooter parked beside a pastel Mediterranean alley wall with bougainvillea',
+        action: 'static hero composition, helmet resting on the seat',
+        environment: 'a narrow cobbled alley in a coastal village, laundry lines overhead',
+        camera: 'Wide Shot', cameraCustom: '35mm lens, deep focus', lighting: 'bright midday Mediterranean sun, crisp shadows, palette of coral red, pastel pink and sky blue',
+        style: 'Cinematic Live-Action', aspect: '16:9', negative: 'people, warped wheels, text, logo' },
+      { subject: 'A bold comic-book superheroine with a silver bob haircut and a teal-and-gold suit',
+        action: 'dynamic jumping pose, frozen mid-air, fist raised',
+        environment: 'a stylised city skyline at sunset with halftone clouds',
+        camera: 'Low Angle Shot', cameraCustom: 'dramatic foreshortening', lighting: 'flat comic shading with strong rim light, palette of teal, gold and magenta',
+        style: 'Graphic / Comic', aspect: '4:5', negative: 'extra fingers, muddy colours, watermark, speech bubbles' },
+      { subject: 'A cosy reading nook inside a hollowed giant pumpkin, tiny armchair, bookshelf and teapot',
+        action: 'warm light glowing from the round window, autumn leaves drifting past',
+        environment: 'a misty autumn garden at dusk with miniature lanterns',
+        camera: 'Wide Shot', cameraCustom: '', lighting: 'warm amber interior glow against blue dusk, palette of pumpkin orange, plum and gold',
+        style: '3D Stylized Animation', aspect: '16:9', negative: 'text, logo, blurry, distorted geometry' },
+      { subject: 'A luxury perfume bottle with faceted emerald glass and a brushed-gold cap',
+        action: 'hero product shot with a single droplet suspended beside the bottle',
+        environment: 'dark studio set with emerald silk fabric waves and soft mist',
+        camera: 'Extreme Close-Up', cameraCustom: 'macro lens, razor-sharp reflections', lighting: 'dramatic side lighting, palette of emerald, gold and black',
+        style: 'Product Studio', aspect: '4:5', negative: 'text, logo, fingerprints, clutter' },
+      { subject: 'An astronaut gardener in a white suit with a glass helmet full of tiny flowers',
+        action: 'kneeling and planting a glowing seedling in lunar soil',
+        environment: 'the surface of the Moon, Earth rising on the horizon, a small greenhouse dome behind',
+        camera: 'Medium Shot', cameraCustom: '', lighting: 'crisp sunlight with deep space shadows, palette of white, silver and vivid green',
+        style: 'Concept Art', aspect: '21:9', negative: 'extra limbs, warped helmet, watermark, text' }
+    ]
+  };
+
+  /* ---------- State ---------- */
+  var mode = 'video';               // 'video' | 'image'
+  var selectedStyle = '';           // '' = none chosen
+  var selectedAspect = '16:9';
+  var lastSampleIndex = { video: -1, image: -1 };
+
+  /* ---------- DOM refs ---------- */
+  function $(id) { return document.getElementById(id); }
+  var els = {
+    modeVideo: $('modeVideo'), modeImage: $('modeImage'), modeHint: $('modeHint'),
+    subject: $('fSubject'), action: $('fAction'), environment: $('fEnvironment'),
+    camera: $('fCamera'), cameraCustom: $('fCameraCustom'), lighting: $('fLighting'),
+    negative: $('fNegative'),
+    subjectChips: $('subjectChips'), actionChips: $('actionChips'),
+    stylePills: $('stylePills'), aspectPills: $('aspectPills'),
+    ratioInner: $('ratioInner'), ratioCap: $('ratioCap'),
+    preview: $('preview'),
+    countWords: $('countWords'), countChars: $('countChars'), countTokens: $('countTokens'),
+    btnCopy: $('btnCopy'), btnRandom: $('btnRandom'), btnSave: $('btnSave'), btnClear: $('btnClear'),
+    historyList: $('historyList'), historyEmpty: $('historyEmpty'), btnClearHistory: $('btnClearHistory'),
+    toast: $('toast'), toastText: $('toastText'),
+    labelAction: $('labelAction'), tagAction: $('tagAction'), hintAction: $('hintAction'),
+    labelCamera: $('labelCamera'), hintCamera: $('hintCamera'),
+    hintSubject: $('hintSubject'), hintEnvironment: $('hintEnvironment')
+  };
+
+  /* ---------- Mode-specific copy ---------- */
+  var MODE_COPY = {
+    video: {
+      hint: 'Video mode: describe motion, camera movement and pacing across the clip.',
+      actionLabel: 'Action / Motion', actionTag: 'ACTION',
+      actionHint: 'One clear action per clip reads best. Add pacing words like “slowly”, “in one smooth motion”, “then pauses”.',
+      actionPlaceholder: 'e.g. walks slowly toward camera carrying a tray, then spins once and bows…',
+      cameraLabel: 'Camera Shot, Framing & Movement',
+      cameraHint: 'Pick a shot size and movement, or override it with your own camera direction below.',
+      subjectHint: 'Who or what is on screen? Lock the anchor details — face, hair, wardrobe, proportions — and reuse them word-for-word in every clip.',
+      envHint: 'Where does it happen? Name the place, time of day and a few anchor props so the background stays recognisable.'
+    },
+    image: {
+      hint: 'Image mode: describe composition, lens, texture and a single frozen moment.',
+      actionLabel: 'Pose / Frozen Moment', actionTag: 'POSE',
+      actionHint: 'One held pose or instant. Think posture, gesture, expression and where the hands are.',
+      actionPlaceholder: 'e.g. looking over one shoulder with a soft, confident smile…',
+      cameraLabel: 'Camera, Lens & Framing',
+      cameraHint: 'Pick a framing, then add lens language below — 35mm, 85mm portrait, macro, shallow depth of field.',
+      subjectHint: 'Who or what is the subject? Lock face, hair, wardrobe and materials so a whole image series stays consistent.',
+      envHint: 'Where is the subject? Name the backdrop, props and depth — foreground, subject, background.'
+    }
+  };
+
+  /* ---------- Helpers ---------- */
+  function trim(v) { return (v || '').replace(/\s+/g, ' ').trim(); }
+
+  /* Append a chip phrase to a field, avoiding duplicates. */
+  function appendPhrase(field, phrase) {
+    var current = field.value.trim();
+    if (current.toLowerCase().indexOf(phrase.toLowerCase()) !== -1) { field.focus(); return; }
+    if (!current) field.value = phrase.charAt(0).toUpperCase() + phrase.slice(1);
+    else field.value = current.replace(/[,.\s]+$/, '') + ', ' + phrase;
+    update();
+    field.focus();
+  }
+
+  var toastTimer = null;
+  function showToast(message) {
+    els.toastText.textContent = message;
+    els.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.classList.remove('show'); }, 2400);
+  }
+
+  /* ---------- Build the structured sections ---------- */
+  function aspectPhrase(id) {
+    for (var i = 0; i < ASPECTS.length; i++) if (ASPECTS[i].id === id) return ASPECTS[i].phrase;
+    return id;
+  }
+
+  function collectFields() {
+    return {
+      subject: trim(els.subject.value),
+      action: trim(els.action.value),
+      environment: trim(els.environment.value),
+      camera: trim(els.camera.value),
+      cameraCustom: trim(els.cameraCustom.value),
+      lighting: trim(els.lighting.value),
+      style: selectedStyle,
+      aspect: selectedAspect,
+      negative: trim(els.negative.value)
+    };
+  }
+
+  /* Returns [{key,label,text}] for non-empty sections, in prompt order. */
+  function buildSections(f) {
+    var cameraText = f.cameraCustom || f.camera;
+    if (f.camera && f.cameraCustom) cameraText = f.camera + ' — ' + f.cameraCustom;
+    var raw = [
+      { key: 'subject',     label: 'SUBJECT',     text: f.subject },
+      { key: 'action',      label: mode === 'video' ? 'ACTION' : 'POSE', text: f.action },
+      { key: 'environment', label: 'ENVIRONMENT', text: f.environment },
+      { key: 'camera',      label: 'CAMERA',      text: cameraText },
+      { key: 'lighting',    label: 'LIGHTING',    text: f.lighting },
+      { key: 'style',       label: 'STYLE',       text: f.style },
+      { key: 'negative',    label: 'NEGATIVE',    text: f.negative }
+    ];
+    var sections = raw.filter(function (s) { return s.text; });
+    /* Aspect ratio rides along once the prompt has any real content. */
+    if (sections.length) {
+      var aspect = { key: 'aspect', label: 'ASPECT RATIO', text: aspectPhrase(f.aspect) };
+      var negIdx = -1;
+      sections.forEach(function (s, i) { if (s.key === 'negative') negIdx = i; });
+      if (negIdx >= 0) sections.splice(negIdx, 0, aspect); else sections.push(aspect);
+    }
+    return sections;
+  }
+
+  function sectionsToText(sections) {
+    return sections.map(function (s) { return '[' + s.label + '] ' + s.text; }).join('\n');
+  }
+
+  /* ---------- Render preview + counts (textContent only) ---------- */
+  function update() {
+    var sections = buildSections(collectFields());
+    els.preview.textContent = '';
+    if (!sections.length) {
+      var empty = document.createElement('span');
+      empty.className = 'empty';
+      empty.textContent = 'Your structured prompt will appear here as you type — or tap “Randomize Scene” for a ready-made example.';
+      els.preview.appendChild(empty);
+    } else {
+      sections.forEach(function (s) {
+        var div = document.createElement('div');
+        div.className = 'sect s-' + s.key;
+        var label = document.createElement('span');
+        label.className = 'slabel';
+        label.textContent = '[' + s.label + '] ';
+        div.appendChild(label);
+        div.appendChild(document.createTextNode(s.text));
+        els.preview.appendChild(div);
+      });
+    }
+    var text = sectionsToText(sections);
+    var words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+    els.countWords.textContent = words;
+    els.countChars.textContent = text.length;
+    els.countTokens.textContent = Math.round(words * 1.33);
+    return text;
+  }
+
+  /* ---------- Chips & pills ---------- */
+  function buildChips(container, chips, field) {
+    container.textContent = '';
+    chips.forEach(function (chip) {
+      var label = typeof chip === 'string' ? chip : chip.label;
+      var phrase = typeof chip === 'string' ? chip : chip.text;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip';
+      btn.textContent = label;
+      btn.addEventListener('click', function () { appendPhrase(field, phrase); });
+      container.appendChild(btn);
+    });
+  }
+
+  function buildStylePills() {
+    els.stylePills.textContent = '';
+    STYLES.forEach(function (style) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pill';
+      btn.textContent = style;
+      btn.setAttribute('aria-pressed', style === selectedStyle ? 'true' : 'false');
+      btn.addEventListener('click', function () {
+        selectedStyle = (selectedStyle === style) ? '' : style; /* tap again to clear */
+        buildStylePills();
+        update();
+      });
+      els.stylePills.appendChild(btn);
+    });
+  }
+
+  function buildAspectPills() {
+    els.aspectPills.textContent = '';
+    ASPECTS.forEach(function (a) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pill';
+      btn.textContent = a.id;
+      btn.setAttribute('aria-pressed', a.id === selectedAspect ? 'true' : 'false');
+      btn.setAttribute('aria-label', 'Aspect ratio ' + a.phrase);
+      btn.addEventListener('click', function () {
+        selectedAspect = a.id;
+        buildAspectPills();
+        updateRatioBox();
+        update();
+      });
+      els.aspectPills.appendChild(btn);
+    });
+  }
+
+  function updateRatioBox() {
+    for (var i = 0; i < ASPECTS.length; i++) {
+      if (ASPECTS[i].id === selectedAspect) {
+        els.ratioInner.style.width = ASPECTS[i].w + 'px';
+        els.ratioInner.style.height = ASPECTS[i].h + 'px';
+        els.ratioInner.textContent = ASPECTS[i].id;
+        els.ratioCap.textContent = ASPECTS[i].cap;
+      }
+    }
+  }
+
+  /* ---------- Mode switching ---------- */
+  function setMode(next, keepValues) {
+    mode = next;
+    var copy = MODE_COPY[mode];
+    els.modeVideo.setAttribute('aria-pressed', mode === 'video' ? 'true' : 'false');
+    els.modeImage.setAttribute('aria-pressed', mode === 'image' ? 'true' : 'false');
+    els.modeHint.textContent = copy.hint;
+    els.labelAction.textContent = copy.actionLabel;
+    els.tagAction.textContent = copy.actionTag;
+    els.hintAction.textContent = copy.actionHint;
+    els.action.placeholder = copy.actionPlaceholder;
+    els.labelCamera.textContent = copy.cameraLabel;
+    els.hintCamera.textContent = copy.cameraHint;
+    els.hintSubject.textContent = copy.subjectHint;
+    els.hintEnvironment.textContent = copy.envHint;
+    buildChips(els.actionChips, mode === 'video' ? ACTION_CHIPS_VIDEO : ACTION_CHIPS_IMAGE, els.action);
+    if (!keepValues) update();
+  }
+  els.modeVideo.addEventListener('click', function () { if (mode !== 'video') setMode('video'); });
+  els.modeImage.addEventListener('click', function () { if (mode !== 'image') setMode('image'); });
+
+  /* ---------- Apply / clear a field set ---------- */
+  function applyFields(f) {
+    els.subject.value = f.subject || '';
+    els.action.value = f.action || '';
+    els.environment.value = f.environment || '';
+    els.camera.value = f.camera || '';
+    els.cameraCustom.value = f.cameraCustom || '';
+    els.lighting.value = f.lighting || '';
+    els.negative.value = f.negative || '';
+    selectedStyle = f.style || '';
+    selectedAspect = f.aspect || '16:9';
+    buildStylePills();
+    buildAspectPills();
+    updateRatioBox();
+    update();
+  }
+
+  function clearAll() {
+    applyFields({ subject: '', action: '', environment: '', camera: '', cameraCustom: '',
+                  lighting: '', style: '', aspect: '16:9', negative: '' });
+    els.subject.focus();
+  }
+
+  function randomize() {
+    var pool = SAMPLES[mode];
+    var idx;
+    do { idx = Math.floor(Math.random() * pool.length); }
+    while (pool.length > 1 && idx === lastSampleIndex[mode]);
+    lastSampleIndex[mode] = idx;
+    applyFields(pool[idx]);
+    showToast('Sample scene loaded — make it yours');
+  }
+
+  /* ---------- History (localStorage) ---------- */
+  function loadHistory() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      var parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) { return []; }
+  }
+  function persistHistory(list) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, MAX_HISTORY))); }
+    catch (e) { /* storage full/blocked — tool keeps working without history */ }
+  }
+
+  function saveToHistory() {
+    var fields = collectFields();
+    var text = sectionsToText(buildSections(fields));
+    if (!text) return false;
+    var list = loadHistory().filter(function (item) { return item.prompt !== text; });
+    var titleSource = fields.subject || fields.action || text;
+    list.unshift({
+      id: Date.now() + '-' + Math.random().toString(36).slice(2, 8),
+      title: titleSource.length > 56 ? titleSource.slice(0, 56) + '…' : titleSource,
+      mode: mode,
+      date: new Date().toISOString(),
+      fields: fields,
+      prompt: text
+    });
+    persistHistory(list);
+    renderHistory();
+    return true;
+  }
+
+  function renderHistory() {
+    var list = loadHistory();
+    els.historyList.textContent = '';
+    els.historyEmpty.style.display = list.length ? 'none' : '';
+    els.btnClearHistory.style.display = list.length ? '' : 'none';
+    list.forEach(function (item) {
+      var li = document.createElement('li');
+      li.className = 'hist-item';
+
+      var load = document.createElement('button');
+      load.type = 'button';
+      load.className = 'hist-load';
+      load.setAttribute('aria-label', 'Reload saved prompt: ' + item.title);
+
+      var title = document.createElement('span');
+      title.className = 'hist-title';
+      title.textContent = item.title;
+      load.appendChild(title);
+
+      var meta = document.createElement('span');
+      meta.className = 'hist-meta';
+      var tag = document.createElement('span');
+      tag.className = 'mode-tag ' + item.mode;
+      tag.textContent = item.mode === 'video' ? 'VIDEO' : 'IMAGE';
+      meta.appendChild(tag);
+      var when = document.createElement('span');
+      var d = new Date(item.date);
+      when.textContent = isNaN(d) ? '' : d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) +
+        ' · ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+      meta.appendChild(when);
+      load.appendChild(meta);
+
+      var preview = document.createElement('span');
+      preview.className = 'hist-preview';
+      preview.textContent = item.prompt;
+      load.appendChild(preview);
+
+      load.addEventListener('click', function () {
+        setMode(item.mode, true);
+        applyFields(item.fields);
+        showToast('Prompt reloaded into the form');
+        document.getElementById('tool').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'hist-del';
+      del.textContent = '×';
+      del.setAttribute('aria-label', 'Delete saved prompt: ' + item.title);
+      del.addEventListener('click', function () {
+        persistHistory(loadHistory().filter(function (x) { return x.id !== item.id; }));
+        renderHistory();
+        showToast('Deleted from history');
+      });
+
+      li.appendChild(load);
+      li.appendChild(del);
+      els.historyList.appendChild(li);
+    });
+  }
+
+  /* ---------- Copy (Clipboard API + fallback) ---------- */
+  function copyPrompt() {
+    var text = update();
+    if (!text) { showToast('Add something first — the prompt is empty'); return; }
+    function done() {
+      saveToHistory(); /* auto-save on copy */
+      showToast('Copied! Saved to your history too');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); }
+    catch (e) { showToast('Copy failed — select the preview text manually'); }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- Wire up ---------- */
+  [els.subject, els.action, els.environment, els.cameraCustom, els.lighting, els.negative]
+    .forEach(function (field) { field.addEventListener('input', update); });
+  els.camera.addEventListener('change', update);
+
+  els.btnCopy.addEventListener('click', copyPrompt);
+  els.btnRandom.addEventListener('click', randomize);
+  els.btnClear.addEventListener('click', function () { clearAll(); showToast('Cleared — fresh canvas'); });
+  els.btnSave.addEventListener('click', function () {
+    if (saveToHistory()) showToast('Saved to history');
+    else showToast('Nothing to save yet — fill in a section first');
+  });
+  els.btnClearHistory.addEventListener('click', function () {
+    persistHistory([]);
+    renderHistory();
+    showToast('History cleared');
+  });
+
+  /* ---------- FAQ accordion (keyboard accessible buttons) ---------- */
+  document.querySelectorAll('.faq-item').forEach(function (item) {
+    var btn = item.querySelector('.faq-q');
+    var panel = item.querySelector('.faq-a');
+    btn.addEventListener('click', function () {
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0px';
+    });
+  });
+
+  /* ---------- Entrance animations ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.08 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- Init: chips, pills, history, one sample preloaded ---------- */
+  buildChips(els.subjectChips, SUBJECT_CHIPS, els.subject);
+  buildStylePills();
+  buildAspectPills();
+  updateRatioBox();
+  setMode('video', true);
+  applyFields(SAMPLES.video[0]);
+  lastSampleIndex.video = 0;
+  renderHistory();
+})();
+</script>
+</body>
+</html>
